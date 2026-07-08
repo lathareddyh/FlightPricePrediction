@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flightapi-deploy
+  labels:
+    app: flightapi-deploy
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: flightapi-deploy
+
+  template:
+    metadata:
+      labels:
+        app: flightapi-deploy
+
+    spec:
+      containers:
+        - name: flightapi-app
+          image: gcr.io/flightapi-501805/flightapi-app:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080

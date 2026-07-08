@@ -34,7 +34,7 @@ def home():
         agencies=AGENCIES,
         today=date.today().strftime('%Y-%m-%d')
     )
-    # return render_template('index.html')
+
 
 # Receives data from HMTL and converts to JSON
 @app.route("/request", methods=["POST"])
@@ -50,10 +50,11 @@ def request_prediction():
         "time": float(request.form["time"]),
         "distance": float(request.form["distance"]),
         "agency": request.form["agency"],
-        "month": int(journey.month),
-        "dayofweek": int(journey.dayofweek),
-        "year": int(journey.year),
-        "day": int(journey.day)
+        "date_of_journey": request.form["date_of_journey"]
+        # "month": int(journey.month),
+        # "dayofweek": int(journey.dayofweek),
+        # "year": int(journey.year),
+        # "day": int(journey.day)
 
     }
 
@@ -88,8 +89,6 @@ def request_prediction():
 
         prediction_time=datetime.now().strftime("%d-%m-%Y %I:%M:%S %p"),
 
-
-
         from_cities=FROM_CITIES,
         to_cities=TO_CITIES,
         flight_types=FLIGHT_TYPES,
@@ -110,6 +109,9 @@ def predict():
         else 2
     )
 
+    journey = pd.to_datetime(data["date_of_journey"])
+    # selected_date = str(journey.month)+'/'+str(journey.day)+'/'+str(journey.year)
+
     features = pd.DataFrame({
 
         "from":[data["from"]],
@@ -118,11 +120,14 @@ def predict():
         "time":[float(data["time"])],
         "distance":[float(data["distance"])],
         "agency":[data["agency"]],
-        "month":[data["month"]],
-        "dayofweek":[data["dayofweek"]],
-        "year":[data["year"]],
-        "day":[data["day"]]
-
+        # "month":[data["month"]],
+        # "dayofweek":[data["dayofweek"]],
+        # "year":[data["year"]],
+        # "day":[data["day"]]
+        "month": int(journey.month),
+        "dayofweek": int(journey.dayofweek),
+        "year": int(journey.year),
+        "day": int(journey.day)
     })
 
     # Encode categorical columns
