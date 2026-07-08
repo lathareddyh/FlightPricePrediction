@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from datetime import date, datetime
 import requests
-from config import API_BASE_URL, PORT
+from config import API_BASE_URL, PORT, DEBUG_MODE
 
 app = Flask(__name__)
 
@@ -154,5 +154,5 @@ def predict():
     })
 
 if __name__ == '__main__':
-    app.run(debug=True, host="0.0.0.0", port=PORT)
+    app.run(debug=DEBUG_MODE, host="0.0.0.0", port=PORT)
 
