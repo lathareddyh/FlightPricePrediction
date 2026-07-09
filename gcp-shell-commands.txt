@@ -1,0 +1,34 @@
+ 
+ git clone https://github.com/lathareddyh/FlightPricePrediction.git
+ 
+ cd FlightPricePrediction/
+ 
+ export PROJECT_ID=flightapi-501805
+ 
+ docker build -t gcr.io/${PROJECT_ID}/flightapi-app:v1 .
+ 
+ docker images
+ 
+ gcloud auth configure-docker gcr.io
+ 
+ docker push gcr.io/${PROJECT_ID}/flightapi-app:v1
+ 
+ gcloud config set compute/zone us-central1
+ 
+ gcloud container clusters create flightapi-cluster --num-nodes=1
+ 
+ kubectl create deployment flightapi-deploy --image=gcr.io/${PROJECT_ID}/flightapi-app:v1
+ 
+ kubectl get pods
+ 
+ gcloud services enable cloudresourcemanager.googleapis.com
+ 
+ gcloud artifacts repositories add-iam-policy-binding gcr.io     --location=us     --member="serviceAccount:592199506098-compute@developer.gserviceaccount.com"     --role="roles/artifactregistry.reader"
+  
+ kubectl rollout restart deployment flightapi-deploy -n default
+
+ kubectl expose deployment flightapi-deploy --type=LoadBalancer --port 80 --target-port 8080
+
+ kubectl get service
+
+ gcloud container clusters get-credentials flightapi-cluster --region us-central1 --project flightapi-501805 
